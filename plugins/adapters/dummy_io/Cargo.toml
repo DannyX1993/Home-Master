@@ -1,0 +1,7 @@
+[package]
+name = "dummy-io-adapter"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+wit-bindgen-rt = "0.32"

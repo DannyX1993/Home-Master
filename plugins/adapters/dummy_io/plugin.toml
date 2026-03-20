@@ -1,0 +1,8 @@
+[plugin]
+name = "dummy-io-adapter"
+version = "1.0.0"
+type = "adapter"
+
+[permissions]
+entities = ["*"]
+capabilities = ["network", "timer"]
