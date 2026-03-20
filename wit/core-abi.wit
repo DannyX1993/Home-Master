@@ -1,0 +1,39 @@
+package homemaster:plugin@1.0.0;
+
+interface types {
+  record entity-state {
+    id: string,
+    component-type: string,
+    data: list<u8>,
+  }
+
+  record action {
+    target-entity: string,
+    action-type: string,
+    payload: list<u8>,
+  }
+
+  variant error {
+    not-found(string),
+    access-denied(string),
+    invalid-input(string),
+    internal(string),
+  }
+}
+
+interface core-host {
+  use types.{entity-state, error};
+
+  log: func(level: string, msg: string);
+  now: func() -> u64;
+  get-entity: func(entity-id: string) -> result<entity-state, error>;
+  emit-event: func(event-type: string, payload: list<u8>) -> result<_, error>;
+  persist-state: func(blob: list<u8>) -> result<_, error>;
+}
+
+world core-abi {
+  import core-host;
+
+  export init: func(state-blob: option<list<u8>>) -> result<_, string>;
+  export shutdown: func() -> result<_, string>;
+}

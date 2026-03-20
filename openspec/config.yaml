@@ -1,0 +1,25 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+context: |
+  Tech stack: Rust, WASM Component Model (Wasmtime), ECS (hecs/bevy_ecs), SurrealDB (Grafo), Tokio (Async).
+  We use conventional commits
+  We use Clean Architecture
+  Follow SOLID Principles
+  You can use all MCPs you need
+  When you begin with coding, you have to create a new branch in git repository and use the corresponding rust-skills (path .openspec/skills/rust-skills/).
+  When you finish with coding and test passed you have to commit the changes with semver.
+  Before archive, you must create/update detailed documentation (README.md on each folder and README.md on root directory) because this is a open-source project.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

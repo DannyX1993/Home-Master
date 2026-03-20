@@ -1,0 +1,13 @@
+package homemaster:plugin@1.0.0;
+
+world adapter-plugin {
+  import homemaster:plugin/core-host;
+
+  interface adapter-host {
+    publish-telemetry: func(entity-id: string, payload: list<u8>);
+    send-command: func(entity-id: string, cmd: list<u8>);
+  }
+
+  export init: func(state-blob: option<list<u8>>) -> result<_, string>;
+  export shutdown: func() -> result<_, string>;
+}

@@ -1,0 +1,5 @@
+[workspace]
+members = [
+    "core_bin"
+]
+resolver = "2"
